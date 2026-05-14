@@ -1,0 +1,26 @@
+<mat-card class="workout-card">
+  <mat-card-header>
+    <mat-card-title>{{ workout().name }}</mat-card-title>
+
+    <mat-card-subtitle
+      >{{ workout().duration }} minutes • {{ workout().caloriesBurned }} kcal</mat-card-subtitle
+    >
+  </mat-card-header>
+
+  <mat-card-content class="mt-3">
+    <p>
+      <strong>Exercises:</strong>
+    </p>
+
+    <mat-chip-set aria-label="Exercises in this workout">
+      @for (exercise of workout().exercises; track exercise.id) {
+        <mat-chip>{{ exercise.name }}</mat-chip>
+      }
+    </mat-chip-set>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button mat-button (click)="onUpdate()">Update</button>
+    <button mat-button color="warn" (click)="onDelete()">Delete</button>
+  </mat-card-actions>
+</mat-card>

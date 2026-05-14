@@ -1,0 +1,45 @@
+<div class="container p-5 text-center">
+  <div class="row">
+    <form (submit)="$event.preventDefault()">
+      <div class="row">
+        <div class="col-12 col-md-6">
+          <input
+            class="form-control mb-2 w-100"
+            placeholder="Name"
+            name="name"
+            [(ngModel)]="formData.name"
+          />
+        </div>
+        <div class="col-12 col-md-6">
+          <input
+            #durationInput
+            class="form-control mb-2 w-100"
+            type="number"
+            name="duration"
+            placeholder="Duration (minutes)"
+            [(ngModel)]="formData.duration"
+          />
+        </div>
+      </div>
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Choose Exercises</mat-label>
+        <mat-select
+          [(ngModel)]="selectedExercises"
+          name="selectedExercises"
+          multiple
+          [compareWith]="compareExercises"
+        >
+          @for (exercise of dbService.exercises(); track $index) {
+            <mat-option [value]="exercise">
+              {{ exercise.name }}( Reptitioms: {{ exercise.repetitions }})
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <div class="d-flex justify-content-center gap-2 mt-3">
+        <button type="button" mat-stroked-button (click)="close()">Close</button>
+        <button type="button" mat-flat-button color="primary" (click)="save()">Save</button>
+      </div>
+    </form>
+  </div>
+</div>

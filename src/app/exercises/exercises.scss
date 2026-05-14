@@ -1,0 +1,27 @@
+.container {
+  max-width: 800px;
+}
+
+.form-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+button {
+  min-width: 140px;
+}
+
+@media (max-width: 768px) {
+  .form-card {
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+}

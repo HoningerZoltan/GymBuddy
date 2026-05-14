@@ -1,0 +1,81 @@
+<div class="container py-4">
+  @if (isOffline) {
+    <div class="alert alert-warning" role="alert">
+      You are currently offline. Add or delete exercises offline is not supported.
+    </div>
+  }
+  <div class="form-card p-4 mb-5">
+    <h3 class="mb-2 text-center text-md-start">Add New Exercise</h3>
+
+    <form [formGroup]="exerciseForm" class="exercise-form" (ngSubmit)="onSubmit()">
+      <div class="row g-2">
+        <div class="col-12 col-md-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Exercise Name</mat-label>
+            <input matInput type="text" formControlName="name" required />
+            <mat-icon matSuffix>fitness_center</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Muscle group</mat-label>
+            <mat-select formControlName="muscleGroup">
+              <mat-option value="chest">Chest</mat-option>
+              <mat-option value="back">Back</mat-option>
+              <mat-option value="legs">Legs</mat-option>
+              <mat-option value="arms">Arms</mat-option>
+              <mat-option value="shoulders">Shoulders</mat-option>
+              <mat-option value="abs">Abs</mat-option>
+            </mat-select>
+            <mat-icon matSuffix>accessibility</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="col-12">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" required></textarea>
+          </mat-form-field>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Calories Burned</mat-label>
+            <input matInput type="number" formControlName="calories" required />
+            <mat-icon matSuffix>local_fire_department</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Repetitions</mat-label>
+            <input matInput type="number" formControlName="repetitions" required />
+            <mat-icon matSuffix>loop</mat-icon>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="mt-4 text-center text-md-end">
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="exerciseForm.invalid"
+          [disabled]="isOffline"
+        >
+          Submit
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="mt-5">
+  <h2 class="mb-4 text-center">Exercises</h2>
+
+  <div class="d-flex flex-wrap gap-3 justify-content-center mb-5">
+    @for (exercise of exercises$ | async; track $index) {
+      <app-exercise-item [exercise]="exercise" class="exercise-card"> </app-exercise-item>
+    }
+  </div>
+</div>

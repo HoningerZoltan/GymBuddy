@@ -1,0 +1,81 @@
+<div class="container py-4">
+  @if (isOffline) {
+    <div class="alert alert-warning" role="alert">
+      You are currently offline. Add or delete workout logs offline is not supported.
+    </div>
+  }
+
+  <!-- Form -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title mb-3">New Workout Log</h5>
+      <div class="row g-3">
+        <div class="col-12 col-md-4">
+          <label class="form-label">Date</label>
+          <input
+            type="date"
+            class="form-control"
+            [max]="today"
+            [ngModel]="date"
+            (ngModelChange)="date = $event"
+          />
+        </div>
+        <div class="col-12 col-md-4">
+          <label class="form-label">Workout Name</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="e.g., Cardio, Strength Training"
+            [ngModel]="workoutName"
+            (ngModelChange)="workoutName = $event"
+          />
+        </div>
+        <div class="col-12 col-md-4">
+          <label class="form-label">Duration (minutes)</label>
+          <input
+            type="number"
+            class="form-control"
+            placeholder="e.g., 60"
+            [ngModel]="duration"
+            (ngModelChange)="duration = $event"
+            min="1"
+          />
+        </div>
+      </div>
+      <button
+        class="btn btn-primary mt-3"
+        (click)="submit()"
+        [disabled]="!workoutName || !date || !duration || isOffline"
+      >
+        Save
+      </button>
+    </div>
+  </div>
+
+  <!-- Lista -->
+  <h5 class="mb-3">Logged Workouts</h5>
+
+  <ng-container *ngIf="sortedLogs$ | async as logs">
+    <div *ngIf="logs.length === 0" class="text-muted">No logged workouts yet.</div>
+
+    <div class="row g-3">
+      <div class="col-12" *ngFor="let log of logs">
+        <div class="card shadow-sm">
+          <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+              <h6 class="mb-1">{{ log.workoutName }}</h6>
+              <small class="text-muted">{{ log.date }} &bull; {{ log.duration }} minutes</small>
+            </div>
+            <button
+              class="btn btn-outline-danger btn-sm"
+              (click)="delete(log)"
+              [disabled]="isOffline"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>

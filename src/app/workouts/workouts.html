@@ -1,0 +1,17 @@
+<div class="container">
+  <div class="w-100" id="newWorkoutContainer">
+    <button (click)="openNewWorkoutDialog()" class="w-100">Add new workout</button>
+  </div>
+</div>
+
+<h2 class="mt-5 mb-4 text-center">My Workouts</h2>
+
+<div class="d-flex flex-wrap gap-4 justify-content-center">
+  @for (workout of dbService.workouts(); track workout.id) {
+    <app-workout-item [workout]="workout" class="workout-card-wrapper"> </app-workout-item>
+  } @empty {
+    <p class="text-muted text-center w-100">
+      You don't have any workouts yet. Create your first one!
+    </p>
+  }
+</div>

@@ -1,0 +1,59 @@
+@use '../..//styles/variables' as *;
+
+.nav-item {
+  cursor: pointer;
+  width: 100%;
+}
+.navbar {
+  padding: 12px 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.navbar-brand {
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  background-color: $main-darkBlue;
+  color: white;
+  margin: none;
+}
+.nav-link {
+  font-size: 1.05rem;
+  font-weight: 500;
+  padding: 8px 14px;
+  transition: all 0.2s ease;
+}
+.nav-link:hover {
+  color: $main-darkBlue;
+  transform: translateY(-2px);
+}
+.nav-link.active {
+  color: #0d6efd;
+  border-bottom: 2px solid #0d6efd;
+}
+.navbar-nav {
+  gap: 20px;
+}
+.navbar-toggler {
+  border: none;
+}
+#logo {
+  width: 40px;
+  margin-right: 8px;
+}
+
+.offline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: $main-darkBlue;
+  font-weight: 500;
+  margin-right: 20px;
+  padding: 5px 20px;
+  border-radius: 7px;
+  background-color: rgb(242, 212, 212);
+  border: 1px dashed red;
+}
+.offline img {
+  width: 30px;
+}

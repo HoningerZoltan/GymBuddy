@@ -1,0 +1,43 @@
+@if (authService.currentUser()) {
+  <nav class="navbar navbar-expand-lg p-0">
+    <div class="container-fluid p-0">
+      <a class="navbar-brand p-2" routerLink="/"
+        >Gym Buddy <img id="logo" src="/icon.png" alt="holakep"
+      /></a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto gap-5">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/exercises">Exercises</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/workouts">Workouts</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/workout-log">Tracking</a>
+          </li>
+        </ul>
+
+        @if (isOffline) {
+          <div class="offline" role="alert">
+            <img src="/offline.svg" alt="no" />You are currently offline.
+          </div>
+        }
+
+        <div class="d-flex p-2">
+          <button class="btn btn-outline-danger" (click)="logout()">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+}

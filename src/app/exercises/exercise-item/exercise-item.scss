@@ -1,0 +1,36 @@
+.exercise-card {
+  width: 300px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: auto;
+  background-color: white;
+}
+
+.exercise-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 5px;
+  margin: 10px 0;
+}
+
+mat-card-title,
+mat-card-subtitle {
+  display: block;
+  text-align: center;
+}
+
+mat-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+}
+
+mat-card-actions {
+  justify-content: center;
+}
