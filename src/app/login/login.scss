@@ -1,0 +1,5 @@
+@use '../../mixins' as *;
+
+.login-btn {
+  @include primary-button;
+}

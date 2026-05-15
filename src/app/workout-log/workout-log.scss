@@ -1,0 +1,12 @@
+@use '../../mixins' as *;
+
+.log-card {
+  @include card-style;
+}
+
+.delete-btn {
+  @include danger-button;
+}
+.save-btn {
+  @include primary-button;
+}

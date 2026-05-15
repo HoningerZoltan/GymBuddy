@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { WorkoutItem } from './workout-item/workout-item';
+import { WorkoutService } from '../Services/workout.service';
 
 @Component({
   selector: 'app-workouts',
@@ -15,8 +16,7 @@ import { WorkoutItem } from './workout-item/workout-item';
 })
 export class WorkoutsComponent {
   dialog = inject(MatDialog);
-
-  constructor(protected dbService: DatabaseService) {}
+  workoutService = inject(WorkoutService);
 
   openNewWorkoutDialog() {
     this.dialog.open(NewWorkoutDialog, {

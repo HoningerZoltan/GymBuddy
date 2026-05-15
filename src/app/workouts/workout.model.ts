@@ -7,6 +7,6 @@ export interface Workout {
   userId: string;
   name: string;
   exercises: Exercise[];
-  duration: number; // in minutes
+  duration: number;
   caloriesBurned: number;
 }

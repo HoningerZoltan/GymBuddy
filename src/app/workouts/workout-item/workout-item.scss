@@ -1,20 +1,29 @@
+@use '../../../mixins' as *;
+
 .workout-card {
   height: 100%;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); // Egy pici extra mélység az alkalmazásszerűségért
+  @include card-style;
 }
 
 mat-card-content {
-  flex-grow: 1; /* Ez biztosítja, hogy ha különböző méretűek a kártyák, a gomb mindig legalulra kerüljön */
+  flex-grow: 1;
   margin-top: 16px;
 }
 
 mat-card-actions {
-  justify-content: flex-end; /* A törlés gomb jobbra igazítása (opcionális, de jól szokott kinézni) */
+  justify-content: flex-end;
 }
 
-/* Kicsi távolság a tartalom és a fejléc közé */
 .mt-3 {
   margin-top: 1rem;
+}
+
+.update-btn {
+  @include primary-button;
+}
+
+.delete-btn {
+  @include danger-button;
 }

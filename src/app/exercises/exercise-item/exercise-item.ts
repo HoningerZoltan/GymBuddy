@@ -3,6 +3,7 @@ import { MatCardModule } from '@angular/material/card';
 import { Exercise } from '../exercise.model';
 import { MatButtonModule } from '@angular/material/button';
 import { DatabaseService } from '../../Services/database.service';
+import { ExerciseService } from '../../Services/exercise.service';
 
 @Component({
   selector: 'app-exercise-item',
@@ -23,8 +24,8 @@ export class ExerciseItem {
     this.isOffline = false;
   }
   exercise = input.required<Exercise>();
-  constructor(private dbService: DatabaseService) {}
+  constructor(private exerciseService: ExerciseService) {}
   onDelete() {
-    this.dbService.deleteExercise(this.exercise());
+    this.exerciseService.deleteExercise(this.exercise());
   }
 }

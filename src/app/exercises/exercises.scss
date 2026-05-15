@@ -1,3 +1,5 @@
+@use '../../mixins' as *;
+
 .container {
   max-width: 800px;
 }
@@ -14,6 +16,10 @@ mat-form-field {
 
 button {
   min-width: 140px;
+}
+
+.primary-button {
+  @include primary-button;
 }
 
 @media (max-width: 768px) {

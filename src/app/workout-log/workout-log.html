@@ -5,7 +5,6 @@
     </div>
   }
 
-  <!-- Form -->
   <div class="card mb-4 shadow-sm">
     <div class="card-body">
       <h5 class="card-title mb-3">New Workout Log</h5>
@@ -43,7 +42,7 @@
         </div>
       </div>
       <button
-        class="btn btn-primary mt-3"
+        class="save-btn mt-3"
         (click)="submit()"
         [disabled]="!workoutName || !date || !duration || isOffline"
       >
@@ -52,7 +51,6 @@
     </div>
   </div>
 
-  <!-- Lista -->
   <h5 class="mb-3">Logged Workouts</h5>
 
   <ng-container *ngIf="sortedLogs$ | async as logs">
@@ -60,17 +58,13 @@
 
     <div class="row g-3">
       <div class="col-12" *ngFor="let log of logs">
-        <div class="card shadow-sm">
+        <div class="card shadow-sm log-card">
           <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-2">
             <div>
               <h6 class="mb-1">{{ log.workoutName }}</h6>
               <small class="text-muted">{{ log.date }} &bull; {{ log.duration }} minutes</small>
             </div>
-            <button
-              class="btn btn-outline-danger btn-sm"
-              (click)="delete(log)"
-              [disabled]="isOffline"
-            >
+            <button class="btn delete-btn" (click)="delete(log)" [disabled]="isOffline">
               Delete
             </button>
           </div>

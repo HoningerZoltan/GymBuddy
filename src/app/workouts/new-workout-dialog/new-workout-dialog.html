@@ -29,7 +29,7 @@
           multiple
           [compareWith]="compareExercises"
         >
-          @for (exercise of dbService.exercises(); track $index) {
+          @for (exercise of exerciseService.exercises$ | async; track $index) {
             <mat-option [value]="exercise">
               {{ exercise.name }}( Reptitioms: {{ exercise.repetitions }})
             </mat-option>

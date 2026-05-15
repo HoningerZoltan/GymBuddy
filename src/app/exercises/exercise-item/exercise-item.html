@@ -15,6 +15,8 @@
     <p><strong>Repetitions:</strong> {{ exercise().repetitions }}</p>
   </mat-card-content>
   <mat-card-actions>
-    <button mat-button color="warn" (click)="onDelete()" [disabled]="isOffline">Delete</button>
+    <button class="delete-btn" color="warn" (click)="onDelete()" [disabled]="isOffline">
+      Delete
+    </button>
   </mat-card-actions>
 </mat-card>

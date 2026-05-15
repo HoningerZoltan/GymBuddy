@@ -4,6 +4,7 @@ import { Log } from './log.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { map } from 'rxjs/operators';
+import { LogService } from '../Services/log.service';
 
 @Component({
   selector: 'app-workout-log',
@@ -12,7 +13,7 @@ import { map } from 'rxjs/operators';
   styleUrl: './workout-log.scss',
 })
 export class WorkoutLog {
-  private db = inject(DatabaseService);
+  private logService = inject(LogService);
   isOffline: boolean = !navigator.onLine;
 
   @HostListener('window:offline')
@@ -30,8 +31,7 @@ export class WorkoutLog {
   duration = 0;
   today = new Date().toISOString().split('T')[0];
 
-  // computed helyett Observable + map operátor
-  sortedLogs$ = this.db.logs$.pipe(
+  sortedLogs$ = this.logService.logs$.pipe(
     map((logs) =>
       [...logs].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()),
     ),
@@ -40,7 +40,7 @@ export class WorkoutLog {
   submit() {
     if (!this.workoutName || !this.date || !this.duration) return;
 
-    this.db.addLog({
+    this.logService.addLog({
       date: this.date,
       workoutName: this.workoutName,
       duration: this.duration,
@@ -52,6 +52,6 @@ export class WorkoutLog {
   }
 
   delete(log: Log) {
-    this.db.deleteLog(log);
+    this.logService.deleteLog(log);
   }
 }

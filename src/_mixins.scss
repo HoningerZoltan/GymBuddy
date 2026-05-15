@@ -1,0 +1,41 @@
+@use 'variables' as *;
+
+@mixin card-style {
+  border: $border-width solid $primary-color;
+  border-radius: $border-radius;
+  box-shadow: $box-shadow;
+  background-color: white;
+}
+
+@mixin primary-button {
+  background-color: $secondary-color;
+  color: white;
+  font-weight: bold;
+  border: none;
+  padding: 5px 10px;
+  border-radius: $border-radius;
+  cursor: pointer;
+  margin-right: 5px;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: lighten($secondary-color, 20%);
+    text-decoration: underline;
+  }
+}
+
+@mixin danger-button {
+  background-color: rgb(244, 69, 69);
+  color: white;
+  font-weight: bold;
+  border: 3px solid $danger-color;
+  padding: 5px 10px;
+  border-radius: $border-radius;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: lighten($danger-color, 20%);
+    text-decoration: underline;
+  }
+}

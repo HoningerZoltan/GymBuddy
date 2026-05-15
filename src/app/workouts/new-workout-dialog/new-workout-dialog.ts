@@ -13,8 +13,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { DatabaseService } from '../../Services/database.service';
-import { Workout } from '../workout.model';
+import { WorkoutService } from '../../Services/workout.service';
 
 @Component({
   selector: 'app-new-workout-dialog',
@@ -36,7 +35,7 @@ export class NewWorkoutDialog {
 
   dialogRef = inject(MatDialogRef<NewWorkoutDialog>);
   exerciseService = inject(ExerciseService);
-  dbService = inject(DatabaseService);
+  workoutService = inject(WorkoutService);
 
   public editedWorkout = inject(MAT_DIALOG_DATA, { optional: true });
 
@@ -60,7 +59,7 @@ export class NewWorkoutDialog {
     }
 
     if (this.editedWorkout) {
-      this.dbService.updateWorkout({
+      this.workoutService.updateWorkout({
         id: this.editedWorkout.workout.id,
         userId: this.editedWorkout.workout.userId,
         name: this.formData.name,
@@ -72,7 +71,7 @@ export class NewWorkoutDialog {
         ),
       });
     } else {
-      this.dbService.addWorkout({
+      this.workoutService.addWorkout({
         name: this.formData.name,
         duration: Number(this.formData.duration),
         exercises: this.selectedExercises,

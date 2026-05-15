@@ -28,9 +28,9 @@ import { DatabaseService } from '../Services/database.service';
   styleUrl: './exercises.scss',
 })
 export class ExercisesComponent {
-  dbService = inject(DatabaseService);
+  exerciseService = inject(ExerciseService);
   formBuilder = inject(FormBuilder);
-  exercises$ = this.dbService.exercises$;
+  exercises$ = this.exerciseService.exercises$;
 
   isOffline: boolean = !navigator.onLine;
 
@@ -58,8 +58,8 @@ export class ExercisesComponent {
   onSubmit() {
     if (this.exerciseForm.valid) {
       const newExercise = this.exerciseForm.value;
-      this.dbService.addExercise(newExercise);
-      this.exerciseForm.reset;
+      this.exerciseService.addExercise(newExercise);
+      this.exerciseForm.reset();
     }
   }
 }

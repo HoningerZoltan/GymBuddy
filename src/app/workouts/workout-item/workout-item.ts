@@ -7,6 +7,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { DatabaseService } from '../../Services/database.service';
 import { NewWorkoutDialog } from '../new-workout-dialog/new-workout-dialog';
 import { MatDialog } from '@angular/material/dialog';
+import { WorkoutService } from '../../Services/workout.service';
 
 @Component({
   selector: 'app-workout-item',
@@ -16,11 +17,11 @@ import { MatDialog } from '@angular/material/dialog';
 })
 export class WorkoutItem {
   workout = input.required<Workout>();
-  dbService = inject(DatabaseService);
+  workoutService = inject(WorkoutService);
   dialog = inject(MatDialog);
 
   onDelete() {
-    this.dbService.deleteWorkout(this.workout());
+    this.workoutService.deleteWorkout(this.workout());
   }
 
   onUpdate() {
